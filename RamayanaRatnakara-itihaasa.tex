@@ -1,0 +1,120 @@
+% !TeX program = XeLaTeX
+% Ornate Kindle Scribe edition. Design: ../itihaasa-styles/itihaasa.sty  Build: bash ../itihaasa-styles/build.sh
+\documentclass[oneside,12pt]{book}
+\usepackage{../itihaasa-styles/itihaasa}
+
+\RunOnfalse \ListSectionstrue    % each chapter on a new page; contents by name
+\RunOnfalse \ListSectionstrue    % each story on a new page; contents by name
+% The preface sets its own small font and sizes; keep this book's instead.
+\makeatletter
+\newcommand{\preface}[1]{\clearpage\begingroup\fs{16}{25}\leftskip0pt\rightskip0pt\parfillskip0pt plus1fil\parskip8pt\emergencystretch3em\let\\\@normalcr
+  \renewcommand{\fontspec}[2][]{}\let\itxfontsize\fontsize \def\fontsize##1##2{\let\fontsize\itxfontsize}%
+  \renewcommand{\chapter}{\@ifstar\prefacehead\prefacehead}\markright{प्रस्तावना}\input{#1}\clearpage\endgroup}
+\newcommand{\prefacehead}[1]{\phantomsection\pdfbookmark[0]{प्रस्तावना}{preface}{\centering\color{accent}\fs{29}{40}#1\par\vspace{4pt}\usebox{\kG}\par}\vspace{4mm}}
+% A four-pada verse typed as two lines can be wider than the page: same macro, smaller letters.
+\let\rrtwo\twolineshloka
+\renewcommand{\twolineshloka}{\@ifstar{\rrtwo*}{\rrfit}}
+\newcommand{\rrfit}[2]{\setbox0\hbox{#1}\setbox2\hbox{#2}\ifdim\wd2>\wd0 \setbox0\box2 \fi
+  \ifdim\wd0>\dimexpr\linewidth-25pt\relax\typeout{SMALLER}{\large\rrtwo{#1}{#2}}\else\rrtwo{#1}{#2}\fi}
+\makeatother
+
+\begin{document}\bodysize
+\opener{॥ श्रीः ॥}{रामायण-रत्नाकरः}{}
+\preface{frontmatter/preface-mulam}
+\storycontents
+\storypart{रामायण-रत्नाकरे}{राम-चरितानि}
+\inputbook{rama-charitam/valmiki-ramayanam/sankshepa-ramayanam}
+\inputbook{rama-charitam/valmiki-ramayanam/kavya-sankshepa}
+\inputbook{rama-charitam/valmiki-ramayanam/ramavrtta-samshrava}
+\inputbook{rama-charitam/valmiki-ramayanam/hanumajjanaki-samvada}
+\inputbook{rama-charitam/valmiki-ramayanam/Hanumadupadesha}
+\inputbook{rama-charitam/valmiki-ramayanam/hanumad-bharata-sambhashanam}
+\inputbook{rama-charitam/valmiki-ramayanam/gayatri-ramayanam}
+\inputbook{rama-charitam/adhyatma-ramayanam/rama-hrdayam}
+\inputbook{rama-charitam/adhyatma-ramayanam/hanumat-sita-samvada}
+\inputbook{rama-charitam/bhagavatam/bhagavatam-09-10}
+\inputbook{rama-charitam/bhagavatam/bhagavatam-09-11}
+\inputbook{rama-charitam/narayaniyam/dashakam-34}
+\inputbook{rama-charitam/narayaniyam/dashakam-35}
+\inputbook{rama-charitam/mahabharatam/rama-avatara}
+\inputbook{rama-charitam/mahabharatam/ramopakhyanaparva}
+\inputbook{rama-charitam/mahabharatam/hanumad-bhima-samvada}
+\inputbook{rama-charitam/mahabharatam/narada-srinjaya-samvada}
+\inputbook{rama-charitam/devi-bhagavatam/ramacharita-varnanam}
+\inputbook{rama-charitam/devi-bhagavatam/lakshmana-krta-rama-shoka-santvanam}
+\inputbook{rama-charitam/devi-bhagavatam/ramaya-devi-varadanam}
+\inputbook{rama-charitam/agni-puranam/ramavatara-varnanam}
+\inputbook{rama-charitam/kurma-puranam/ikshvaku-vamsha-varnanam}
+\inputbook{rama-charitam/garuda-puranam/ramayana-varnanam}
+\inputbook{rama-charitam/narasimha-puranam/rama-pradurbhava}
+\chapt{पद्म-पुराणम्}
+\inputbook{rama-charitam/padma-puranam/pura-kalpa-ramayana-varnanam}
+\inputbook{rama-charitam/padma-puranam/ramayana-varnanam}
+\inputbook{rama-charitam/brahma-puranam/ananta-vasudeva-mahatmyam}
+\inputbook{rama-charitam/brahma-puranam/vishnorpradurbhava}
+\inputbook{rama-charitam/brahmavaivarta-puranam/ramacharitam}
+\inputbook{rama-charitam/shiva-puranam/rameshvara-mahatmyam}
+\chapt{स्कन्द-पुराणम्}
+\inputbook{rama-charitam/skanda-puranam/rama-katha-varnanam}
+\inputbook{rama-charitam/skanda-puranam/rama-charitram}
+\inputbook{rama-charitam/skanda-puranam/vamanena-ramavatara-kathanam}
+\inputbook{rama-charitam/saura-puranam/ikshvaku-vamsha-nrpa-kathanam}
+\chapt{विष्णु-पुराणम्}\mastersect{रामायणम्}
+\inputbook{rama-charitam/vishnu-puranam/vishnu-puranam-ramayanam}
+\inputbook{rama-charitam/harivamsha/ramakatha}
+\inputbook{rama-charitam/naradiya-puranam/lakshmanachala-mahatmayam}
+\chapt{रघुवंशः}
+\inputbook{rama-charitam/raghuvamsha/raghuvamsha-giirvaani}
+\storypart{रामायण-रत्नाकरे}{रामायणान्तर्गताः कथाः}
+\inputbook{katha/devi-bhagavatam/vedavati-charitram}
+\inputbook{katha/naradiya-puranam/hanumaccharitram}
+\inputbook{katha/brahma-puranam/rama-tirtha}
+\inputbook{katha/brahma-puranam/sahasra-kunda-tirtha}
+\inputbook{katha/brahmavaivarta-puranam/vedavati-katha}
+\inputbook{katha/padma-puranam/markandeya-ashrama-darshanam}
+\inputbook{katha/padma-puranam/shudra-tapasa-vadha}
+\inputbook{katha/padma-puranam/rama-agastya-samvada}
+\inputbook{katha/padma-puranam/yajna-nivaranam}
+\inputbook{katha/padma-puranam/vamana-prathishtha}
+\inputbook{katha/padma-puranam/rama-ashvamedha-prakaranam}
+\inputbook{katha/padma-puranam/vijaya-ekadashi-mahatymam}
+\inputbook{katha/vishnudharmottara-puranam/bharata-prasthana}
+\inputbook{katha/shiva-puranam/rama-pariksha}
+\chapt{स्कन्द-पुराणम्}
+\inputbook{katha/skanda-puranam/setu-nirmanam}
+\inputbook{katha/skanda-puranam/ramanatha-linga-pratishtha}
+\inputbook{katha/skanda-puranam/dharmaranya-jirnoddharanam}
+\inputbook{katha/skanda-puranam/hanumatkeshvara-mahatmyam}
+\inputbook{katha/skanda-puranam/hanumanteshvara-mahatmyam}
+\inputbook{katha/skanda-puranam/hatakeshvara-mahatmyam}
+\inputbook{katha/skanda-puranam/rameshvara-kshetra-mahatmyam}
+\inputbook{katha/skanda-puranam/lakshmaneshvara-mahatmyam}
+\inputbook{katha/skanda-puranam/janakiishvara-mahatmyam}
+\inputbook{katha/skanda-puranam/dasharatheshvara-mahatmyam}
+\storypart{रामायण-रत्नाकरे}{रामायणान्तर्गत-स्तोत्राणि}
+\begingroup\let\chapt\sect \inputbook{stotram/nama-ramayanam}\endgroup
+\chapt{वाल्मीकि-रामायणम्}
+\inputbook{stotram/valmiki-ramayanam/brahma-krta-rama-stava}
+\chapt{स्कन्द-पुराणम्}
+\inputbook{stotram/skanda-puranam/rama-stotram}
+\storypart{रामायण-रत्नाकरे}{अनुबन्धाः}
+\begingroup
+\chapt{ध्यान-मङ्गल-श्लोकाः}
+\mastersect{वाल्मीकि-रामायणम्}
+\inputbook{anubandha/valmiki-ramayanam/ramayana-dhyanam}
+\inputbook{anubandha/valmiki-ramayanam/ramayana-mangala-shloka}
+\mastersect{वराह-पुराणम्}
+\inputbook{anubandha/varaha-puranam/varaha-puranam-dhyanam}
+\chapt{रामायण-माहात्म्यम्}\mastersect{श्रीरामायणमाहात्म्यम्}
+\inputbook{anubandha/ramayana-mahatmyam/skanda-puranam-purana-vaibhava-khanda}
+\begingroup\let\chapt\sect \inputbook{anubandha/ramayana-mahatmyam/skanda-puranam-uttara-khanda}\endgroup
+\chapt{नामावल्यः}
+\let\chapt\sect
+\inputbook{../namavali-manjari/100/Rama_108}
+\inputbook{../namavali-manjari/100/Sita_108}
+\inputbook{../namavali-manjari/100/Anjaneya_108}
+\inputbook{../namavali-manjari/100/Rama_Ramarahasya_108}
+\inputbook{../namavali-manjari/100/Sita_Ramarahasya_108}
+\inputbook{../namavali-manjari/100/Anjaneya_Ramarahasya_108}
+\endgroup
+\end{document}
