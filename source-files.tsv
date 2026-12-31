@@ -1,2 +1,4 @@
-files	source
+files	source	kanda
 **/valmiki-ramayanam/*.tex	ValmikiRamayanam-GitaPress
+rama-charitam/adhyatma-ramayanam/rama-hrdayam.tex	AdhyatmaRamayanam	1
+rama-charitam/adhyatma-ramayanam/hanumat-sita-samvada.tex	AdhyatmaRamayanam	5

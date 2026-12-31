@@ -65,6 +65,6 @@ No separate LICENSE file is included in this repository. See the [StotraSamhita]
 
 *The README.md files on this repo were generated and beautified with Claude.*
 
-## Verses of the Vālmīki Rāmāyaṇa
+## Verses of the Vālmīki and Adhyātma Rāmāyaṇas
 
-The numbered verses (`%5-13-59`, or a printed number) come from [ValmikiRamayanam-GitaPress](https://github.com/stotrasamhita/ValmikiRamayanam-GitaPress). **Correct them there, not here:** once a day `sync_verses.py` of [itihaasa-styles](https://github.com/stotrasamhita/itihaasa-styles) copies the verses that have changed and pushes them to this repository. `source-files.tsv` lists the files this applies to (add a new one there), `source-exceptions.tsv` the verses that differ on purpose.
+The numbered verses (`%5-13-59`, `%1-44`, or a printed number) come from [ValmikiRamayanam-GitaPress](https://github.com/stotrasamhita/ValmikiRamayanam-GitaPress) and [AdhyatmaRamayanam](https://github.com/stotrasamhita/AdhyatmaRamayanam). **Correct them there, not here:** once a day `sync_verses.py` of [itihaasa-styles](https://github.com/stotrasamhita/itihaasa-styles) copies the verses that have changed and pushes them to this repository. `source-files.tsv` lists the files this applies to (add a new one there), `source-exceptions.tsv` the verses that differ on purpose.
